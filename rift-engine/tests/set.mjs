@@ -1,0 +1,21 @@
+// 灵敏度与音量：两处滑块同步、立即生效、刷新后保留、坏数据回默认、静音、进游戏后方向键和回车不误触
+import { chromium, PLAY, out } from './_env.mjs'; import { pathToFileURL } from 'node:url';
+const U = (process.argv[2] ? pathToFileURL(process.argv[2]).href : PLAY) + '?q=0&pr=.5&nodrs&d=.3', b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); let bad = 0;
+const ok = (n, v, x = '') => { if (!v) bad++; console.log(`  ${v ? '通过' : '失败'}  ${n}`, x); }, near = (a, c, e = .01) => Math.abs(a - c) < e;
+const c = await b.newContext({ viewport: { width: 1280, height: 720 } }), p = await c.newPage(); p.on('pageerror', (e) => ok('无脚本错误', false, e.message));
+const load = async () => { await p.goto(U); await p.waitForSelector('body.ready.menu', { timeout: 120000 }); await p.waitForTimeout(400); }, wait = (ms) => p.waitForTimeout(ms);
+const slide = async (where, k, f) => { const r = await p.locator(`${where} [data-s=${k}]`).boundingBox(); await p.mouse.click(r.x + 7 + (r.width - 14) * f, r.y + r.height / 2); await wait(400); };
+const ui = () => p.evaluate(() => [...document.querySelectorAll('[data-s]')].map((r) => r.value + '|' + r.nextElementSibling.textContent).join(' ')), gain = () => p.evaluate(() => RIFT.E.audio.m?.gain.value), sens = () => p.evaluate(() => RIFT.E.player.sens);
+const turn = async () => { await p.mouse.move(500, 400); await wait(120); const a = await p.evaluate(() => RIFT.E.player.yaw); await p.mouse.move(600, 400, { steps: 5 }); await wait(200); return a - (await p.evaluate(() => RIFT.E.player.yaw)); };
+await load(); if (process.argv[2]) { await p.click('#b-mission'); await wait(1500); await p.keyboard.press('Enter'); await wait(300); console.log('旧版按回车后任务用时', await p.evaluate(() => RIFT.E.game.t)); process.exit(0); }
+ok('默认值与原来一致', (await sens()) === 1 && (await ui()) === '1|1.0 100|100% 1|1.0 100|100%', await ui());
+await p.click('#b-mission'); await wait(700); const t1 = await turn(); ok('默认灵敏度手感不变（100 像素 0.21 弧度）', near(t1, .21), t1.toFixed(3)); ok('默认音量不变', near(await gain(), .5), await gain());
+await wait(800); await p.keyboard.press('Enter'); await wait(200); ok('任务中按回车不会重新开始', await p.evaluate(() => RIFT.E.game.t > 1.5));
+await p.evaluate(() => document.exitPointerLock()); await wait(300); await slide('#resume', 'sens', 1); await slide('#resume', 'vol', .5); ok('暂停时能调，菜单同步', (await ui()) === '3|3.0 50|50% 3|3.0 50|50%', await ui()); ok('音量立即变小', near(await gain(), .125), await gain()); await p.screenshot({ path: out('set-pause.png') });
+await p.click('#p-go'); await wait(500); const t3 = await turn(); ok('3 倍灵敏度转得正好是 3 倍', near(t3, .63), t3.toFixed(3));
+await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowLeft'); await p.keyboard.press('ArrowLeft'); await wait(100); ok('游戏里按方向键不改设置', (await sens()) === 3);
+await p.keyboard.press('KeyM'); await wait(400); ok('M 静音', (await gain()) < .01 && (await ui()).includes('静音')); await p.keyboard.press('KeyM'); await wait(400); ok('再按 M 回到调过的音量', near(await gain(), .125), await gain());
+await load(); ok('刷新后保留', (await ui()) === '3|3.0 50|50% 3|3.0 50|50%' && (await sens()) === 3); await slide('#menu', 'sens', 0); await slide('#menu', 'vol', 0); ok('菜单里能调到最小', (await ui()) === '0.2|0.2 0|0% 0.2|0.2 0|0%', await ui()); ok('音量 0 完全无声', (await gain()) < .01);
+await p.evaluate(() => localStorage.setItem('rift-set', '{"sens":"abc","vol":999}')); await load(); ok('坏数据回到默认', (await ui()) === '1|1.0 100|100% 1|1.0 100|100%'); await p.evaluate(() => localStorage.setItem('rift-set', '{坏')); await load(); ok('存档损坏也能启动', (await sens()) === 1);
+for (const [w, h] of [[1280, 720], [1024, 600], [390, 780], [844, 390]]) { await p.setViewportSize({ width: w, height: h }); await wait(900); const r = await p.evaluate(() => { const q = (s) => document.querySelector(s).getBoundingClientRect(), m = q('#menu .set label:last-child'), k = q('.keys'), t = q('h1'); return { top: Math.round(t.top), bottom: Math.round(innerHeight - m.bottom), right: Math.round(innerWidth - m.right), keys: k.width ? Math.round(k.left - m.right) : null }; }); ok(`${w}×${h} 滑块在屏幕内且不压按键说明`, r.top >= 10 && r.bottom >= 0 && r.right >= 0 && (r.keys === null || r.keys > 0), JSON.stringify(r)); await p.screenshot({ path: out(`set-${w}.png`) }); }
+console.log(bad ? `\n${bad} 项没通过` : '\n全部通过'); await b.close(); process.exit(bad ? 1 : 0);

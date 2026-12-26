@@ -1,0 +1,6 @@
+import { chromium, BASE, PLAY, HERE, out } from './_env.mjs'; import fs from 'fs';
+const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); const p = await b.newPage({ viewport: { width: 960, height: 540 } }); p.on('pageerror', (e) => console.log('ERR', e.stack.slice(0, 500))); p.on('console', (m) => m.type() === 'error' && console.log(m.text().slice(0, 900)));
+await p.goto(BASE + '?test&nodrs&pr=1&q=2'); await p.waitForFunction('window.READY', null, { timeout: 200000 }); await p.addScriptTag({ path: HERE + '/bot.js' }); await p.evaluate(() => { document.body.classList.remove('noui'); });
+for (const sk of process.argv[3] ? [] : [1, .15, 0]) console.log('skill', sk, JSON.stringify(await p.evaluate((sk) => { RIFT.mission(); return makeBot(sk).run(700); }, sk)));
+if (process.argv[2]) { const shots = JSON.parse(process.argv[2]); for (const [n, js] of shots) { await p.evaluate((js) => { const E = window.E = RIFT.E; window.fr = () => { E.render(); RIFT.hud(); }; document.body.classList.remove('result', 'menu'); return (0, eval)('(()=>{' + js + '})()'); }, js); await p.evaluate(() => { fr(); fr(); }); await p.screenshot({ path: out(n + '.png') }); } }
+await b.close();

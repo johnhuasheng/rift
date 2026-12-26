@@ -1,0 +1,4 @@
+varying vec2 vUv; uniform sampler2D tColor; uniform vec2 uTx; uniform float uOn;
+float L(vec3 c){return dot(c,vec3(.299,.587,.114));}
+void main(){ vec3 m=textureLod(tColor,vUv,0.).rgb; if(uOn<.5){gl_FragColor=vec4(m,1.);return;} float a=L(textureLod(tColor,vUv+vec2(-1,-1)*uTx,0.).rgb),b=L(textureLod(tColor,vUv+vec2(1,-1)*uTx,0.).rgb),c=L(textureLod(tColor,vUv+vec2(-1,1)*uTx,0.).rgb),d=L(textureLod(tColor,vUv+vec2(1,1)*uTx,0.).rgb),e=L(m); float mn=min(e,min(min(a,b),min(c,d))),mx=max(e,max(max(a,b),max(c,d)));
+  vec2 r=vec2(-((a+b)-(c+d)),(a+c)-(b+d)); float q=max((a+b+c+d)*.03125,.0078125); float k=1./(min(abs(r.x),abs(r.y))+q); r=clamp(r*k,-8.,8.)*uTx; vec3 A=.5*(textureLod(tColor,vUv+r*(1./3.-.5),0.).rgb+textureLod(tColor,vUv+r*(2./3.-.5),0.).rgb),B=A*.5+.25*(textureLod(tColor,vUv-r*.5,0.).rgb+textureLod(tColor,vUv+r*.5,0.).rgb); float l=L(B); gl_FragColor=vec4((l<mn||l>mx)?A:B,1.); }

@@ -1,0 +1,1050 @@
+{
+ "name": "RIFT 源码搬运包",
+ "project": "rift-parallel-universe-engine",
+ "version": "1.0.0",
+ "generated_at": "2026-12-25T20:29:05+08:00",
+ "hash": "sha256",
+ "file_count": 128,
+ "total_bytes": 1031961,
+ "note": "path 是解压后的真实路径；served_as 是在此页面中的存放路径，两者内容逐字节相同。manifest.json 与 SHA256SUMS.txt 自身不列入清单。",
+ "excluded": [
+  {
+   "path": "rift-engine/node_modules/",
+   "reason": "第三方依赖，npm ci 按 package-lock.json 还原"
+  },
+  {
+   "path": "rift-engine/dist/",
+   "reason": "构建产物，npm run build 生成"
+  },
+  {
+   "path": "rift-engine/tests/out/",
+   "reason": "测试运行时生成的截图"
+  }
+ ],
+ "files": [
+  {
+   "path": "rift-engine/.gitignore",
+   "served_as": "rift-engine/.gitignore",
+   "bytes": 28,
+   "sha256": "1c81964ef7d08656d8e72820505ca3a99f08403f952fb3f6fbb1f83e5e28a881",
+   "kind": "构建配置",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/README.md",
+   "served_as": "rift-engine/README.md",
+   "bytes": 5493,
+   "sha256": "ce819df4a622376e143e7363bddffd5d574711519a8f3dded7b692fc7caff8e3",
+   "kind": "文档",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/RIFT_play.html",
+   "served_as": "rift-engine/RIFT_play.html",
+   "bytes": 677741,
+   "sha256": "a6ee16fd799e350906767e95f67464960538242986db90fc0d008d72cfc9a2a0",
+   "kind": "成品",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/index.html",
+   "served_as": "rift-engine/index.html",
+   "bytes": 3863,
+   "sha256": "aa81e2ff56c0bbf6c2580c8e6cd0c5926a44b6cc77c16bdca68ccaeb97b5dc0a",
+   "kind": "源码",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/package-lock.json",
+   "served_as": "rift-engine/package-lock.json",
+   "bytes": 26528,
+   "sha256": "8a59aae63419f15bd13e70a522c2f1a8468ca998daa187b3c8c81a2fa0c27c73",
+   "kind": "构建配置",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/package.json",
+   "served_as": "rift-engine/package.json",
+   "bytes": 429,
+   "sha256": "fe8cb61a6a0d6a6651c459b146ea48d007b8df99f7ee9b374eee1ac78e51e38c",
+   "kind": "构建配置",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/scripts/single.mjs",
+   "served_as": "rift-engine/scripts/single.mjs",
+   "bytes": 680,
+   "sha256": "926aae5cee46bd9068945f563707acab0cb8d806e4ef2e7f3183dd473440194c",
+   "kind": "构建配置",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/cinema/Director.js",
+   "served_as": "rift-engine/src/cinema/Director.js",
+   "bytes": 6365,
+   "sha256": "31d6b3a61c84ef8b41a3f14bc38f1fcd81672179e7c041d22cfc6299449dc3e1",
+   "kind": "源码",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/core/Audio.js",
+   "served_as": "rift-engine/src/core/Audio.js",
+   "bytes": 3439,
+   "sha256": "91b0ad285c656d798264efc3ec7e65ca827d2a13c12ae4658a4263039df6ae25",
+   "kind": "源码",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/core/Engine.js",
+   "served_as": "rift-engine/src/core/Engine.js",
+   "bytes": 14566,
+   "sha256": "693139c9f77be1caf5c63e32d45f94ee22e65a315fdb83175d81496273e93ad6",
+   "kind": "源码",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/core/Input.js",
+   "served_as": "rift-engine/src/core/Input.js",
+   "bytes": 3529,
+   "sha256": "252e3b405ace0eeb6c648fa8508979812ada338441c8a005b61ba5aac7bb91ef",
+   "kind": "源码",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/core/Pipeline.js",
+   "served_as": "rift-engine/src/core/Pipeline.js",
+   "bytes": 11885,
+   "sha256": "1b52c8b8a558346af06147daa734fb54f2650d348eba090d083136db5beb4793",
+   "kind": "源码",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/core/Player.js",
+   "served_as": "rift-engine/src/core/Player.js",
+   "bytes": 3554,
+   "sha256": "7e3f502e5d184a82e847522ffd3a21a347bcce754866b4b6f2341a222d4ec6d1",
+   "kind": "源码",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/core/Quality.js",
+   "served_as": "rift-engine/src/core/Quality.js",
+   "bytes": 1397,
+   "sha256": "8ad74881360fc1d0d82ffd795993243bb0a637da26ba8c0ab0004ce8d87d1997",
+   "kind": "源码",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/core/noise.js",
+   "served_as": "rift-engine/src/core/noise.js",
+   "bytes": 3309,
+   "sha256": "1d700cea5f052368428e34ca6e24939248ff1b1c2331f62df6f9424150379f2f",
+   "kind": "源码",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/core/shaders.js",
+   "served_as": "rift-engine/src/core/shaders.js",
+   "bytes": 1526,
+   "sha256": "e2a0e8dae313a2612c6f30b7fbe2b131ea857ce81171df63f2467d4652b00569",
+   "kind": "源码",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/game/Mission.js",
+   "served_as": "rift-engine/src/game/Mission.js",
+   "bytes": 19419,
+   "sha256": "12fcdbda9a7c7c3f863712aeeb58f59a451ef958484d4aed667eecdfbc861c95",
+   "kind": "源码",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/game/entities.js",
+   "served_as": "rift-engine/src/game/entities.js",
+   "bytes": 7100,
+   "sha256": "cedefde5d5c983d869e6bc0d0074603f531de65e3156d8cab53f87baa4547fcb",
+   "kind": "源码",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/geometry/MeshBuilder.js",
+   "served_as": "rift-engine/src/geometry/MeshBuilder.js",
+   "bytes": 8470,
+   "sha256": "ff0276f461ca17008206a0bfb7e6bc423da9ffeb245da5f9c7b26d3cd25a565f",
+   "kind": "源码",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/geometry/props.js",
+   "served_as": "rift-engine/src/geometry/props.js",
+   "bytes": 9549,
+   "sha256": "a102e5def1a3066a6075f6d530196a88fb8e28c2a7d6a7f6e39770ec52f1b6b5",
+   "kind": "源码",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/main.js",
+   "served_as": "rift-engine/src/main.js",
+   "bytes": 14017,
+   "sha256": "1e09c762d051db936d13910cd87ff837c73281e5d6130c6dd2d6cf4ab301b4fa",
+   "kind": "源码",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/rift/Rift.js",
+   "served_as": "rift-engine/src/rift/Rift.js",
+   "bytes": 7628,
+   "sha256": "2946dacddb34dc8b4ece2e39735c1f1696e32a84b46783c27d2a16ea01906925",
+   "kind": "源码",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/ao.frag",
+   "served_as": "rift-engine/src/shaders/ao.frag",
+   "bytes": 1192,
+   "sha256": "5926f3f5f7440844a4926b0750100e2097146dcf964c76dbe5724335c21ce77a",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/arc.frag",
+   "served_as": "rift-engine/src/shaders/arc.frag",
+   "bytes": 190,
+   "sha256": "632e767cbebec869a86f0eb841308ec4943961f4f66c9f4613ad01247c4a1bcb",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/arc.vert",
+   "served_as": "rift-engine/src/shaders/arc.vert",
+   "bytes": 1450,
+   "sha256": "ac93f5d53ac56af7ff265938a34576a17b80fb09079afc376e727db9c5090aa6",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/arch.vert",
+   "served_as": "rift-engine/src/shaders/arch.vert",
+   "bytes": 556,
+   "sha256": "f50bcf1f259ced23f5f47f156629fec622f0fcfc8e0d4888d8c3235e02f445ec",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/archA.frag",
+   "served_as": "rift-engine/src/shaders/archA.frag",
+   "bytes": 6706,
+   "sha256": "8d52e2dc29149f9ba6655ca61abbfd65fc6e632de1e5a4728a89a974daa01d81",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/archB.frag",
+   "served_as": "rift-engine/src/shaders/archB.frag",
+   "bytes": 1550,
+   "sha256": "67d8529604af19fc1621d14e92e87e7f2a0a057ab6b7e65a7489f3644ed43830",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/ash.frag",
+   "served_as": "rift-engine/src/shaders/ash.frag",
+   "bytes": 272,
+   "sha256": "f43a078eb00bb3726d485227b56fe411d80ee8654a1194457d6c2eb1046281a6",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/ash.vert",
+   "served_as": "rift-engine/src/shaders/ash.vert",
+   "bytes": 1225,
+   "sha256": "f858d8de9205712686ffa4f2f9aa0d9a279a3b128ea974174d93462ed6c51e4a",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/beam.frag",
+   "served_as": "rift-engine/src/shaders/beam.frag",
+   "bytes": 283,
+   "sha256": "201edf45eeb1cd0c0e9e7a70cbad0fd16f05e771ec5541b9536be3164336e0f1",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/beam.vert",
+   "served_as": "rift-engine/src/shaders/beam.vert",
+   "bytes": 345,
+   "sha256": "1bcc8e5e53ecb4868170ed12654ba37268c219e61043475387f771b204a2c9ff",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/bokeh.frag",
+   "served_as": "rift-engine/src/shaders/bokeh.frag",
+   "bytes": 779,
+   "sha256": "c1c38a3453b3549ed32131101bcdc6ae8bfb6fb2c793e0724f9a34422fa216a2",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/coc.frag",
+   "served_as": "rift-engine/src/shaders/coc.frag",
+   "bytes": 394,
+   "sha256": "9f7cfcf74cba49b3232a1012e7c1138d1c946f27e95a7edbc7e9e4da230fbb34",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/common.glsl",
+   "served_as": "rift-engine/src/shaders/common.glsl",
+   "bytes": 1853,
+   "sha256": "0d217e27491b0df0378372634de8dbf12745bec70960b4ee47a74d60ab43cc71",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/copy.frag",
+   "served_as": "rift-engine/src/shaders/copy.frag",
+   "bytes": 112,
+   "sha256": "5c4e96a193729c860e9034a1ef94456bf12211cd411b51fbc814e80591f146bc",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/cut.glsl",
+   "served_as": "rift-engine/src/shaders/cut.glsl",
+   "bytes": 355,
+   "sha256": "7ec4c07e32f5ad13f43a5051a3ca09ecfc28902cdb079371a05d54b65c0a38a5",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/deform.glsl",
+   "served_as": "rift-engine/src/shaders/deform.glsl",
+   "bytes": 1986,
+   "sha256": "8fa3086d56573a21384dcb6318e016124233e9a49969ef69c7100ad02037b283",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/depth.frag",
+   "served_as": "rift-engine/src/shaders/depth.frag",
+   "bytes": 202,
+   "sha256": "8e4b00c874c24745b0b5b11e2abd6d391dba075388ceda4d8d96336ed6de0d17",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/depth.vert",
+   "served_as": "rift-engine/src/shaders/depth.vert",
+   "bytes": 345,
+   "sha256": "ea9ceb5356f3e992b1c2dca8c32cfb83bf8ddc31bcc2aeaede17048cf1da4348",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/display.frag",
+   "served_as": "rift-engine/src/shaders/display.frag",
+   "bytes": 3564,
+   "sha256": "2e15e35499cfa526b94759b78789597906aad23f50af96e60d99ca32a4a79ac8",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/display.vert",
+   "served_as": "rift-engine/src/shaders/display.vert",
+   "bytes": 380,
+   "sha256": "9076c823f1b2ac9b87355eddc21183aa1ece14c8896d4a8bc9208cb8053870f5",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/down.frag",
+   "served_as": "rift-engine/src/shaders/down.frag",
+   "bytes": 805,
+   "sha256": "08f9c270c88e667e0067ed1d6ac9e529cb0841c6c9a42ba413e4765b28861758",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/entity.frag",
+   "served_as": "rift-engine/src/shaders/entity.frag",
+   "bytes": 1624,
+   "sha256": "92b6591a0e40922aa1cada49732a8817898f882844bad00c0725b44df811d73d",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/entity.vert",
+   "served_as": "rift-engine/src/shaders/entity.vert",
+   "bytes": 1173,
+   "sha256": "26112e59ccfefd6be8d48eda9cff99bcdf8f954715b339a592716280228bcbf1",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/final.frag",
+   "served_as": "rift-engine/src/shaders/final.frag",
+   "bytes": 1761,
+   "sha256": "0774e5fbc9c73485ff10e39b29a1bd8c4820a2c206ade6d2e57b58f5c6e5e727",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/focus.frag",
+   "served_as": "rift-engine/src/shaders/focus.frag",
+   "bytes": 514,
+   "sha256": "b407b55646d9901e4eb89a98db109976342baf7c75312b9041c1d04e8385cc8e",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/fog.frag",
+   "served_as": "rift-engine/src/shaders/fog.frag",
+   "bytes": 2349,
+   "sha256": "d5e67ee1c823ba6ebc9d49172b411b056e2341defd3b6dceb9b386545ee50d77",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/fogblur.frag",
+   "served_as": "rift-engine/src/shaders/fogblur.frag",
+   "bytes": 526,
+   "sha256": "63dfcad7cc57bd14cbbf1a68f58c8517349722fb6e900e4f62592d51067d4a26",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/fsq.vert",
+   "served_as": "rift-engine/src/shaders/fsq.vert",
+   "bytes": 78,
+   "sha256": "eb67388498d613a1b0353e72a5282497509b51d6d8dd536d7abb058267e2ccf5",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/fxaa.frag",
+   "served_as": "rift-engine/src/shaders/fxaa.frag",
+   "bytes": 901,
+   "sha256": "5880193a7ceb2c88fcff3e9d3a332c3726889b003ac7c0d292a94011a43fa52d",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/ground.vert",
+   "served_as": "rift-engine/src/shaders/ground.vert",
+   "bytes": 192,
+   "sha256": "2ec2e444b52d8490409c7c219b8dacbde6dd5e1d383dc09fde91e1477866fd1b",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/groundA.frag",
+   "served_as": "rift-engine/src/shaders/groundA.frag",
+   "bytes": 3489,
+   "sha256": "3acddf72e06c1c5d627e13302489435db1d537cddd8b484bcb64428d3e16e02e",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/groundB.frag",
+   "served_as": "rift-engine/src/shaders/groundB.frag",
+   "bytes": 1825,
+   "sha256": "7cca52face0abef114640dc0a42029d980280faf72e6b1cb9fa7af006cbc956a",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/holo.frag",
+   "served_as": "rift-engine/src/shaders/holo.frag",
+   "bytes": 731,
+   "sha256": "870209997e0fa6b08025a314256d7d96e95cda9dbebc4a0e7d2bc5e1cae8bbff",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/holo.vert",
+   "served_as": "rift-engine/src/shaders/holo.vert",
+   "bytes": 372,
+   "sha256": "88e43a15f1fbe5392b921d5496d0348e30c1a00f942c3d0e17e72ad3093dff58",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/lighting.glsl",
+   "served_as": "rift-engine/src/shaders/lighting.glsl",
+   "bytes": 5214,
+   "sha256": "23bed881dd863f39488a671578ae751024181d9d5e8050440b043e3b2e9ec4df",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/motion.frag",
+   "served_as": "rift-engine/src/shaders/motion.frag",
+   "bytes": 719,
+   "sha256": "e8cd5cf890caee2166ae73487782bbd17cd3a914c0dc479f0900f7c3f0e10ebf",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/plane.frag",
+   "served_as": "rift-engine/src/shaders/plane.frag",
+   "bytes": 661,
+   "sha256": "b4422288738c99fc173ae4e2763d1e7383f85de2d56aac8a263b06637feabac9",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/plane.vert",
+   "served_as": "rift-engine/src/shaders/plane.vert",
+   "bytes": 123,
+   "sha256": "2911a211720ba39d47415b363f5237ad3d48136a22d8e07975fbea399c09f2b6",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/puff.frag",
+   "served_as": "rift-engine/src/shaders/puff.frag",
+   "bytes": 420,
+   "sha256": "8586a4a37648096f0ef7c7ff35811b107f59149606645a1378f8082ab8fd669d",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/puff.vert",
+   "served_as": "rift-engine/src/shaders/puff.vert",
+   "bytes": 852,
+   "sha256": "dc8d6eb964c6ec84886bf838ea641285f9a27a4a6b2c30039b2a8175c392c73c",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/rain.frag",
+   "served_as": "rift-engine/src/shaders/rain.frag",
+   "bytes": 430,
+   "sha256": "818a0988aa4ab96b94f5d9b46ee895525e6c20fb4595aab214807ede492f438d",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/rain.vert",
+   "served_as": "rift-engine/src/shaders/rain.vert",
+   "bytes": 1218,
+   "sha256": "d307344dab5137784f9f2c7647ba7e98cafb366a1c36350bf436dd443a0d66e0",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/resolve.frag",
+   "served_as": "rift-engine/src/shaders/resolve.frag",
+   "bytes": 917,
+   "sha256": "9b0be0afa74a3d1ea93dc6def9fb23f842a650684079f69d2b1bee0be2fe00cd",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/rift.frag",
+   "served_as": "rift-engine/src/shaders/rift.frag",
+   "bytes": 4608,
+   "sha256": "c338ca08af9b84f15a9444ea62a82b63c62b8711b0a3c01cee0ed839e45dfb2e",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/riftbox.vert",
+   "served_as": "rift-engine/src/shaders/riftbox.vert",
+   "bytes": 123,
+   "sha256": "2911a211720ba39d47415b363f5237ad3d48136a22d8e07975fbea399c09f2b6",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/riftsdf.glsl",
+   "served_as": "rift-engine/src/shaders/riftsdf.glsl",
+   "bytes": 975,
+   "sha256": "e479b39fa319b21dcc7c2847b4a7f937ba19707f80da867b707bd365b7638618",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/shaft.frag",
+   "served_as": "rift-engine/src/shaders/shaft.frag",
+   "bytes": 647,
+   "sha256": "d59a41fa901b49108cf7ec16cb8ecf575ce7056aeddc1f8f1bd55c4a315b2dc3",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/sky.frag",
+   "served_as": "rift-engine/src/shaders/sky.frag",
+   "bytes": 122,
+   "sha256": "2d5fa681f58c0d34fbc10bd89b3f70b6a42f7f2137a4f5cb9709bd9f4142e6a4",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/sky.vert",
+   "served_as": "rift-engine/src/shaders/sky.vert",
+   "bytes": 151,
+   "sha256": "0f0c074797f3a74fa1207bdc3f5451e39a9256707ab380163bab3059836155b3",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/spark.frag",
+   "served_as": "rift-engine/src/shaders/spark.frag",
+   "bytes": 106,
+   "sha256": "a8630718f2408e4bca177942ffd768c9d016db71ca7e339c6682a8328dab886e",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/spark.vert",
+   "served_as": "rift-engine/src/shaders/spark.vert",
+   "bytes": 1211,
+   "sha256": "5dc2cd3215d33966f77d2a21d12ea8e3b5d07b75e5f8bce5e023a82ebeb1c4fe",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/splash.frag",
+   "served_as": "rift-engine/src/shaders/splash.frag",
+   "bytes": 282,
+   "sha256": "51af65be6b3cac80fa1ca78aaaaecf797e690f2b1e39e78e9e57b33a408bf7a0",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/splash.vert",
+   "served_as": "rift-engine/src/shaders/splash.vert",
+   "bytes": 810,
+   "sha256": "fb56cfa4c57fdebde449c13c0ee12d1774ee579084309c2a8bb60c060eeee7e3",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/streak.frag",
+   "served_as": "rift-engine/src/shaders/streak.frag",
+   "bytes": 289,
+   "sha256": "df6ac5276e3360bac92932dd96431f71119ae85dfb67f27e616eba4351238aca",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/trail.frag",
+   "served_as": "rift-engine/src/shaders/trail.frag",
+   "bytes": 175,
+   "sha256": "86ddaa985908c49014facbca6eebdcba307f900fbde4ae7c487e0b88e5ac0ead",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/trail.vert",
+   "served_as": "rift-engine/src/shaders/trail.vert",
+   "bytes": 293,
+   "sha256": "cb3ba6a1762499b236a4069968c7366fac3608202eda1fca7bc244e7630c2523",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/shaders/up.frag",
+   "served_as": "rift-engine/src/shaders/up.frag",
+   "bytes": 280,
+   "sha256": "1200fe79e0c4faeda88275607d2e63da95a4062b10eca68fce28b7d7e37524fc",
+   "kind": "着色器",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/style.css",
+   "served_as": "rift-engine/src/style.css",
+   "bytes": 10495,
+   "sha256": "8e8bbc2c52ed9fa8c0267a67424a3b1e0e7d0b5774a13ef0af83c9cb6828cc76",
+   "kind": "源码",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/worlds/CityWorld.js",
+   "served_as": "rift-engine/src/worlds/CityWorld.js",
+   "bytes": 7727,
+   "sha256": "b79feff37df778cde5e1ca43fbbf75de7ba12ee8ac11db907fc9bcacb814bdd1",
+   "kind": "源码",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/worlds/RuinWorld.js",
+   "served_as": "rift-engine/src/worlds/RuinWorld.js",
+   "bytes": 4016,
+   "sha256": "00417f6df2c533b5b90c7cdd03f6af87d7cf0d27a5e463d7b53891168d7732b2",
+   "kind": "源码",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/worlds/World.js",
+   "served_as": "rift-engine/src/worlds/World.js",
+   "bytes": 7884,
+   "sha256": "86f99a7f59d5d499e28f4040c7e20858596cfc94d2aeb21e9c6ccf9ca9c6c961",
+   "kind": "源码",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/worlds/atlas.js",
+   "served_as": "rift-engine/src/worlds/atlas.js",
+   "bytes": 3036,
+   "sha256": "61285eabe1d83df580e8e391fc69fbd6f3d9f530ab039015fb4cb2ddd663a2d6",
+   "kind": "源码",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/worlds/city.js",
+   "served_as": "rift-engine/src/worlds/city.js",
+   "bytes": 21536,
+   "sha256": "cb6af1fe6c4b4a27c1f87e965c6b2668d962ecf396419c5a9692915cc2653c5d",
+   "kind": "源码",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/worlds/layout.js",
+   "served_as": "rift-engine/src/worlds/layout.js",
+   "bytes": 1457,
+   "sha256": "efd4c90d0dd49b71f76b683cf2c0a0cda8d3c8ec207c2269c9d1b2d528bd8e72",
+   "kind": "源码",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/src/worlds/ruins.js",
+   "served_as": "rift-engine/src/worlds/ruins.js",
+   "bytes": 15542,
+   "sha256": "21564dae4c406260a37d590d9bef42d84e7d23330a90e3636493ff82b7b6fc62",
+   "kind": "源码",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/tests/README.md",
+   "served_as": "rift-engine/tests/README.md",
+   "bytes": 1259,
+   "sha256": "61f7852206fa13e9fd293f623e9ca57b5f81dc911e6432eecc9cafe3e43bc7f8",
+   "kind": "测试",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/tests/_env.mjs",
+   "served_as": "rift-engine/tests/_env.mjs",
+   "bytes": 1057,
+   "sha256": "dda3b6ed9cbdea814bae8dc6bed5c6b4e58beb59201a0b04dbbce6beee605f5b",
+   "kind": "测试",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/tests/bot.js",
+   "served_as": "rift-engine/tests/bot.js",
+   "bytes": 3174,
+   "sha256": "9ae4d9e9eee741b88d739596d1f506273865d6121d72bd3b0d502bd3a2915a35",
+   "kind": "测试",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/tests/bot.mjs",
+   "served_as": "rift-engine/tests/bot.mjs",
+   "bytes": 1252,
+   "sha256": "911b7f9a0a42d14c1311eef4229546f66f66f41951c72f883de4aaca29c32e8b",
+   "kind": "测试",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/tests/dev-history/f1.py",
+   "served_as": "rift-engine/tests/dev-history/f1.py",
+   "bytes": 2370,
+   "sha256": "22542d9447252a89e5d0bf52c94ede264ae19265df0bb11dbbdc067f2c6ac4fb",
+   "kind": "测试",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/tests/dev-history/f10.py",
+   "served_as": "rift-engine/tests/dev-history/f10.py",
+   "bytes": 657,
+   "sha256": "2965ebae997f9c0cf663e952b8d67c3646efb42acc154ec9a770b086442e7f04",
+   "kind": "测试",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/tests/dev-history/f11.py",
+   "served_as": "rift-engine/tests/dev-history/f11.py",
+   "bytes": 2032,
+   "sha256": "28b7802b100b144c31f32a75a3c85f0ada78747839bb0c2e091c3b1f1bcccb31",
+   "kind": "测试",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/tests/dev-history/f12.py",
+   "served_as": "rift-engine/tests/dev-history/f12.py",
+   "bytes": 1991,
+   "sha256": "052c4ed1205f2bb52057c7bc9616cc4460c8fa9182b25e786f351668d7c8096d",
+   "kind": "测试",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/tests/dev-history/f13.py",
+   "served_as": "rift-engine/tests/dev-history/f13.py",
+   "bytes": 131,
+   "sha256": "9eb912690382a416918e9167023efde1c289ae64b6bacbddde5c8e4c49645d64",
+   "kind": "测试",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/tests/dev-history/f2.py",
+   "served_as": "rift-engine/tests/dev-history/f2.py",
+   "bytes": 2577,
+   "sha256": "2b72af98154d397a09ea19dd84f5f222e8dc781500a6b70e9fd69da4ccc7fed7",
+   "kind": "测试",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/tests/dev-history/f3.py",
+   "served_as": "rift-engine/tests/dev-history/f3.py",
+   "bytes": 674,
+   "sha256": "c26d159fe3ea907df91513df482148f7404c1be2b9aa3525b6a9c93747611b90",
+   "kind": "测试",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/tests/dev-history/f4.py",
+   "served_as": "rift-engine/tests/dev-history/f4.py",
+   "bytes": 2701,
+   "sha256": "7573b52bd4541e4bc097a44813fb46826a77f09955091ebd7361ef4f6e6c594d",
+   "kind": "测试",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/tests/dev-history/f5.py",
+   "served_as": "rift-engine/tests/dev-history/f5.py",
+   "bytes": 271,
+   "sha256": "20d29dfd812b6c6a461eee9828abb2bacc12b70778faa4a237b1ec6b321a6f67",
+   "kind": "测试",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/tests/dev-history/f6.py",
+   "served_as": "rift-engine/tests/dev-history/f6.py",
+   "bytes": 1626,
+   "sha256": "daba716a1db2eb917ac2b7f523a9a97a8dd13cdcfd83b7f497e2cd7528454cd9",
+   "kind": "测试",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/tests/dev-history/f7.py",
+   "served_as": "rift-engine/tests/dev-history/f7.py",
+   "bytes": 4545,
+   "sha256": "9fdec25c491a129a9938fe99f26bb88e5da071949458aa8c2ee040a7fb82a556",
+   "kind": "测试",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/tests/dev-history/f8.py",
+   "served_as": "rift-engine/tests/dev-history/f8.py",
+   "bytes": 813,
+   "sha256": "712bfe678d35fae3430fec8bf8501537a4d9adb664c94c3268e6c2bb9c705840",
+   "kind": "测试",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/tests/dev-history/f9.py",
+   "served_as": "rift-engine/tests/dev-history/f9.py",
+   "bytes": 1094,
+   "sha256": "4f2887031fa3cb676b21c43e9895759661b16e404b04408cc4c3ba343dae61fc",
+   "kind": "测试",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/tests/dev-history/g1.py",
+   "served_as": "rift-engine/tests/dev-history/g1.py",
+   "bytes": 17814,
+   "sha256": "37bc4e86b53290f3a64b4673e5a81bd0f2cdede6aea8630637830f6967ee2676",
+   "kind": "测试",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/tests/dev-history/g2.py",
+   "served_as": "rift-engine/tests/dev-history/g2.py",
+   "bytes": 216,
+   "sha256": "6fbb6ec14c1bf321376a4c2b5c101f89152e93331db554750c055a622446e174",
+   "kind": "测试",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/tests/dev-history/sub.py",
+   "served_as": "rift-engine/tests/dev-history/sub.py",
+   "bytes": 214,
+   "sha256": "ed93859566839e3ced763e9b2185407c4dc4ee048ed233e19da73c7340bebf5a",
+   "kind": "测试",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/tests/e2e.mjs",
+   "served_as": "rift-engine/tests/e2e.mjs",
+   "bytes": 2902,
+   "sha256": "d40538b10fee63c932f2251b53efbc9dce8b57b3ed82484528ebb87bbb8630f8",
+   "kind": "测试",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/tests/e3.mjs",
+   "served_as": "rift-engine/tests/e3.mjs",
+   "bytes": 2437,
+   "sha256": "7bcfc6f3d9dc2ead6bb3adbb917c4b83dcca745e31da60c8544f6a3156ce46a0",
+   "kind": "测试",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/tests/final.mjs",
+   "served_as": "rift-engine/tests/final.mjs",
+   "bytes": 1429,
+   "sha256": "5a6ea7122c47e346a8cbfbf7d876379d34032a714e7ef0cd9bef4d7302a0298a",
+   "kind": "测试",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/tests/go.sh",
+   "served_as": "rift-engine/tests/go.sh",
+   "bytes": 379,
+   "sha256": "c097fc95fccc70498d32b52669052c12485f5891c43d04c462bf1ba02dcf3603",
+   "kind": "测试",
+   "executable": true
+  },
+  {
+   "path": "rift-engine/tests/inter.mjs",
+   "served_as": "rift-engine/tests/inter.mjs",
+   "bytes": 6196,
+   "sha256": "00e75b11bfa328d6cfe90198b2c483c1d2d98187445815ce85fa34d14955c2f5",
+   "kind": "测试",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/tests/sheet.py",
+   "served_as": "rift-engine/tests/sheet.py",
+   "bytes": 345,
+   "sha256": "f4a5c5915c64657e9707af3bed01639cc48b1a05208a674871c27572b4e77f27",
+   "kind": "测试",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/tests/shot.mjs",
+   "served_as": "rift-engine/tests/shot.mjs",
+   "bytes": 1789,
+   "sha256": "de02a0434557089aac2a97237282ddc74464f88015e146aa08a9e0014738f3b8",
+   "kind": "测试",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/tests/shots/dbg.json",
+   "served_as": "rift-engine/tests/shots/dbg.json",
+   "bytes": 822,
+   "sha256": "c14dc8fb160bc349325301e18a1261ced2e2220adc62be6086bd0265e409a954",
+   "kind": "测试",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/tests/shots/film.json",
+   "served_as": "rift-engine/tests/shots/film.json",
+   "bytes": 1230,
+   "sha256": "6a35fae8628dd14fbaea7893330e255405f5355e7538a914e737002fe2b25e46",
+   "kind": "测试",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/tests/shots/j1.json",
+   "served_as": "rift-engine/tests/shots/j1.json",
+   "bytes": 57,
+   "sha256": "48f0c9e41f5f66b1f7f0dc82d4b85058f6f219e5ffa51855b86564705023c275",
+   "kind": "测试",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/tests/shots/j2.json",
+   "served_as": "rift-engine/tests/shots/j2.json",
+   "bytes": 312,
+   "sha256": "5d81fbb29ec268425da677efb0fe0f840e2b31d1edf3a54b07501c3bb8d9c773",
+   "kind": "测试",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/tests/shots/j3.json",
+   "served_as": "rift-engine/tests/shots/j3.json",
+   "bytes": 157,
+   "sha256": "632b669f88e67baa45a67bc3f16b95312e3204276f111256e7141dbd8583e8cb",
+   "kind": "测试",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/tests/shots/j4.json",
+   "served_as": "rift-engine/tests/shots/j4.json",
+   "bytes": 795,
+   "sha256": "ae3eeba34e7f7283df0828538add119c4d2b2ea9abcaa7e6f4847c4015a14667",
+   "kind": "测试",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/tests/shots/j5.json",
+   "served_as": "rift-engine/tests/shots/j5.json",
+   "bytes": 429,
+   "sha256": "e48f79e01d326b6fb4d6e550f1169fad8a807ca4f8a91ad97de623aac87c273f",
+   "kind": "测试",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/tests/shots/j6.json",
+   "served_as": "rift-engine/tests/shots/j6.json",
+   "bytes": 387,
+   "sha256": "9188500426a5443c67743bd43a6eaa9439a814e676af66ec9ec6eb40310a628b",
+   "kind": "测试",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/tests/shots/j7.json",
+   "served_as": "rift-engine/tests/shots/j7.json",
+   "bytes": 279,
+   "sha256": "011aeb59ec9d18571c778a3cd477970638099ab8212a9c138a9410c6603aa31c",
+   "kind": "测试",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/tests/shots/j8.json",
+   "served_as": "rift-engine/tests/shots/j8.json",
+   "bytes": 315,
+   "sha256": "9ad64bbaf3b506b2c85b1c307c8ecab842d6b0946ab1225fb7b5bf1aaf9f9f6b",
+   "kind": "测试",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/tests/shots/j9.json",
+   "served_as": "rift-engine/tests/shots/j9.json",
+   "bytes": 99,
+   "sha256": "092ac3537746772456cdebe811a8179ff64247a931cfb5d78ad4a2b3ecbee0b4",
+   "kind": "测试",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/tests/shots/shots.json",
+   "served_as": "rift-engine/tests/shots/shots.json",
+   "bytes": 1412,
+   "sha256": "20b9329ef3a5ba87ec1230a60a63ebef6ce8e5a077a90c78d235c11cf430edbf",
+   "kind": "测试",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/tests/shots/shots2.json",
+   "served_as": "rift-engine/tests/shots/shots2.json",
+   "bytes": 632,
+   "sha256": "61087b24c26443daefe783b54f1d43d8bd9177395f4a08cf74f8a0802ecaffc1",
+   "kind": "测试",
+   "executable": false
+  },
+  {
+   "path": "rift-engine/vite.config.js",
+   "served_as": "rift-engine/vite.config.js",
+   "bytes": 177,
+   "sha256": "90a31afc1fa90ea9ecf960670f60cd69bc9f6231bdfec9a5f9e4e07f64557b27",
+   "kind": "构建配置",
+   "executable": false
+  }
+ ]
+}

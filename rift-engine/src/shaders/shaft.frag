@@ -1,0 +1,3 @@
+varying vec2 vUv; uniform sampler2D tColor,tDepth; uniform vec2 uSun; uniform float uOn,uSunR,uAsp;
+float ign(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
+void main(){ vec2 d=(uSun-vUv); vec3 c=vec3(0.); float j=ign(gl_FragCoord.xy); float dec=1.; for(int i=0;i<22;i++){ vec2 u=vUv+d*(float(i)+j)/22.*.92; if(any(lessThan(u,vec2(0.)))||any(greaterThan(u,vec2(1.)))) break; float z=textureLod(tDepth,u,0.).r; if(z>.9999) c+=min(textureLod(tColor,u,0.).rgb,vec3(3.))*vec3(1.,.8,.6)*dec; dec*=.93; } float r=length(d*vec2(uAsp,1.))/uSunR; gl_FragColor=vec4(c/22.*uOn*mix(.10,1.,smoothstep(.75,1.7,r))*exp(-r*.10),1.); }

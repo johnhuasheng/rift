@@ -1,0 +1,1 @@
+varying vec2 vUv; uniform sampler2D tColor; uniform float uStep; void main(){ vec3 c=vec3(0.); float W=0.; for(int i=-10;i<=10;i++){ float x=float(i); float w=exp(-abs(x)*.26); vec3 s=textureLod(tColor,vUv+vec2(x*uStep,0.),0.).rgb; c+=max(s-1.1,0.)*w; W+=w; } gl_FragColor=vec4(c/W,1.); }

@@ -1,0 +1,1 @@
+varying vec2 vUv; uniform sampler2D tColor; uniform vec2 uTx; uniform float uW; void main(){ vec3 c=vec3(0.); for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++){ float w=float((2-abs(x))*(2-abs(y))); c+=textureLod(tColor,vUv+vec2(x,y)*uTx,0.).rgb*w; } gl_FragColor=vec4(c/16.*uW,1.); }

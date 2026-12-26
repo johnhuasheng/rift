@@ -1,0 +1,1 @@
+varying vec2 vUv; varying float vD; void main(){ vUv=uv; vec4 b=modelMatrix*vec4(0.,0.,0.,1.); vec3 to=cameraPosition-b.xyz; to.y=0.; to=normalize(to+1e-4); vec3 s=vec3(to.z,0.,-to.x); float d=length(cameraPosition-b.xyz); vD=d; vec3 w=b.xyz+s*(uv.x-.5)*(.9+d*.018)+vec3(0.,uv.y*64.-2.,0.); gl_Position=projectionMatrix*viewMatrix*vec4(w,1.); }

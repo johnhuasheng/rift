@@ -1,0 +1,6 @@
+attribute vec4 aR; varying vec2 vU; varying vec3 vC; uniform mat4 uFwd; uniform vec2 uRes;
+#include <rift_common>
+#include <rift_sdf>
+void main(){ float rate=.22+.5*aR.w; float ph=uT*rate+aR.x*17.; float cy=floor(ph),t=fract(ph); vec3 h=h32(vec2(aR.y*131.+cy,aR.z*71.)),g=h32(vec2(aR.w*53.+cy,9.)); float s=h.x>.5?1.:-1.; float y=h.y*1.9-.95; vec3 e=vec3(axisC(y)+s*halfW(y,s>0.?1.:0.),y*uSize.y*uOpen.y,0.);
+  float inw=step(.72,g.x); vec3 v=vec3(s*(.3+1.5*g.y)*(1.-1.4*inw),(g.z-.45)*1.7,(h.z-.5)*2.8)*(.35+uSize.y*.23); float q=1.-pow(1.-t,2.2); vec3 p=e+v*q; vec3 cu=(n3(p*.16+vec3(uT*.06)).rgb-.5)*2.; p+=cu*q*uSize.y*.42; vec3 p2=e+v*(q+.02)+cu*(q+.02)*uSize.y*.42;
+  vec3 w=(uFwd*vec4(p,1.)).xyz,w2=(uFwd*vec4(p2,1.)).xyz; vec3 to=cameraPosition-w; float d=length(to); vec3 ax=normalize(w2-w+1e-5),sd=normalize(cross(ax,to)); float r=(.007+.012*aR.w*aR.w)*(.7+uSize.y*.12); float px=d*2./uRes.y/projectionMatrix[1][1]; float ww=max(r,px*.7); float al=r/ww; float ln=ww*(1.+3.4*(1.-t)); w+=sd*position.x*2.*ww+ax*position.y*2.*ln; vU=position.xy*2.; vC=mix(uEdge,uCore,(1.-t)*.6)*(1.-t)*al*5.*sat(uOpen.y*3.)*smoothstep(.0,.05,t)*smoothstep(.8,3.,d); gl_Position=projectionMatrix*viewMatrix*vec4(w,1.); }

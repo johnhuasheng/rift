@@ -1,0 +1,2 @@
+varying vec2 vUv; uniform sampler2D tDepth,tPrev; uniform mat4 uInvProj; uniform float uK,uManual;
+void main(){ float m=1e4; float s=0.,W=0.; for(int i=0;i<9;i++){ float a=float(i)*2.4; vec2 u=vec2(.5,.47)+vec2(cos(a),sin(a))*.018*float(i)*.5; float d=textureLod(tDepth,u,0.).r; vec4 q=uInvProj*vec4(vec3(u,d)*2.-1.,1.); float z=clamp(-q.z/q.w,.4,400.); s+=1./z; W+=1.; } float z=uManual>0.?uManual:W/s; float p=textureLod(tPrev,vec2(.5),0.).r; if(!(p>.1)) p=z; gl_FragColor=vec4(1./mix(1./p,1./z,uK),0.,0.,1.); }

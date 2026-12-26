@@ -1,0 +1,7 @@
+attribute vec4 iA; attribute vec2 aT; varying vec2 vU; varying float vI; uniform mat4 uFwd;
+#include <rift_common>
+#include <rift_sdf>
+vec3 P(float t,float k){ vec4 r=iA; vec3 h=h32(vec2(r.x*91.+k,r.y*37.)),g=h32(vec2(r.z*51.+k,3.)); float s=h.x>.5?1.:-1.; float H=uSize.y*uOpen.y; float y0=h.y*1.8-.9; float sp=(g.x-.5)*.9; float y=clamp(y0+sp*t,-.98,.98);
+  vec3 e=vec3(axisC(y)+s*halfW(y,s>0.?1.:0.),y*H,0.); float far=step(.62,g.y); vec3 out_=vec3(s*(.5+1.3*g.z),(h.z-.5)*1.4,(g.x-.5)*1.6)*uSize.y*.40; vec3 p=mix(e,vec3(axisC(y0)+s*halfW(y0,s>0.?1.:0.),y0*H,0.)+out_*t,far);
+  float b=sin(PI*min(t,1.)); p.x+=s*b*(1.-far)*(.25+.8*g.z)*uSize.x*.55; float A=mix(b,t,far)*uSize.y*.075; float f=7.; float ti=t*f; float i=floor(ti),u=fract(ti); vec3 n0=h31(i+r.w*77.+k*1.7),n1=h31(i+1.+r.w*77.+k*1.7); p+=(mix(n0,n1,u)-.5)*2.*A; float tj=t*24.; i=floor(tj);u=fract(tj); n0=h31(i+r.w*13.+k*2.9);n1=h31(i+1.+r.w*13.+k*2.9); p+=(mix(n0,n1,u)-.5)*A*.8; return p; }
+void main(){ float k=floor(uT*(9.+7.*iA.x)+iA.y*20.); float t=aT.x; vec3 a=P(t,k),b=P(t+.03,k); vec3 wa=(uFwd*vec4(a,1.)).xyz,wb=(uFwd*vec4(b,1.)).xyz; vec3 to=cameraPosition-wa; float d=length(to); vec3 sd=normalize(cross(wb-wa+1e-5,to)); float w=(.010+.012*iA.w)*(.6+uSize.y*.16)*(1.-t*.55)*2.6; w=max(w,d*.0018); wa+=sd*aT.y*w; vU=vec2(t,aT.y); vI=step(.45,h12(vec2(k,iA.z*77.)))*(.4+.6*h12(vec2(k*3.1,iA.w*17.)))*sat(uOpen.y*3.); gl_Position=projectionMatrix*viewMatrix*vec4(wa,1.); }

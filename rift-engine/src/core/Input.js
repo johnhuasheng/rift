@@ -1,0 +1,21 @@
+/** Keyboard + mouse (pointer-lock; while the browser refuses it, drag to look and every click asks again) + touch */
+export class Input {
+  constructor(el, on) {
+    this.k = new Set(); this.dx = this.dy = 0; this.on = on; this.locked = false; this.move = { x: 0, y: 0 }; this.lmb = false; this.enabled = false; this.canLock = 'requestPointerLock' in el; this.el = el; this.fails = 0; this.pend = 0; let drag = null, tap = false;
+    addEventListener('keydown', (e) => { if (e.ctrlKey && e.code !== 'ControlLeft' || e.metaKey) return; if (['Space', 'Tab', 'ArrowUp', 'ArrowDown'].includes(e.code)) e.preventDefault(); if (e.repeat) return; this.k.add(e.code); on('key', e.code); }); addEventListener('keyup', (e) => this.k.delete(e.code)); addEventListener('blur', () => { this.k.clear(); if (this.lmb) { this.lmb = false; on('lmbup'); } });
+    el.addEventListener('contextmenu', (e) => e.preventDefault());
+    el.addEventListener('mousedown', (e) => { if (!this.enabled) { on('any'); return; } if (this.locked) { if (e.button === 0) { this.lmb = true; on('lmb'); } if (e.button === 2) on('rmb'); return; }
+      // never locked so far: this browser may forbid it altogether, so clicks must still play the game
+      const free = !this.canLock || (this.fails > 0 && !this.ever); if (e.button === 2 && free) { on('rmb'); return; } if (e.button === 0) drag = { x: e.clientX, y: e.clientY, m: 0, free }; this.lock(); });
+    addEventListener('mouseup', (e) => { if (e.button !== 0) return; if (this.lmb) { this.lmb = false; on('lmbup'); } if (drag) { if (drag.m < 5 && drag.free) { if (this.pend) tap = true; else { on('lmb'); on('lmbup'); } } drag = null; } });
+    addEventListener('mousemove', (e) => { if (!this.enabled) return; if (this.locked) { if (Math.abs(e.movementX) < 400) { this.dx += e.movementX; this.dy += e.movementY; } } else if (drag) { const a = e.clientX - drag.x, b = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY; drag.m += Math.abs(a) + Math.abs(b); this.dx += a * 1.4; this.dy += b * 1.4; } });
+    document.addEventListener('pointerlockchange', () => { this.locked = document.pointerLockElement === el; this.ever ||= this.locked; if (this.locked) this.settle(true); on('lock', this.locked); }); document.addEventListener('pointerlockerror', () => this.settle(false));
+    /** a request was answered; a click that arrived meanwhile only counts as a tear if the lock was refused */
+    this.settle = (ok) => { const was = this.pend, t = tap; clearTimeout(was); this.pend = 0; tap = false; if (ok) { this.fails = 0; drag = null; } else if (was) { on('nolock', ++this.fails); if (t && this.enabled) { on('lmb'); on('lmbup'); } } };
+    const T = new Map(); el.addEventListener('touchstart', (e) => { e.preventDefault(); if (!this.enabled) { on('any'); return; } for (const t of e.changedTouches) T.set(t.identifier, { x: t.clientX, y: t.clientY, l: t.clientX < innerWidth * .42, ox: t.clientX, oy: t.clientY }); }, { passive: false });
+    el.addEventListener('touchmove', (e) => { e.preventDefault(); for (const t of e.changedTouches) { const s = T.get(t.identifier); if (!s) continue; if (s.l) { const c = (v) => Math.max(-1, Math.min(1, v / 46)); this.move.x = c(t.clientX - s.ox); this.move.y = c(t.clientY - s.oy); } else { this.dx += (t.clientX - s.x) * 2.2; this.dy += (t.clientY - s.y) * 2.2; s.x = t.clientX; s.y = t.clientY; } } }, { passive: false }); const end = (e) => { for (const t of e.changedTouches) { const s = T.get(t.identifier); if (s?.l) this.move.x = this.move.y = 0; T.delete(t.identifier); } }; el.addEventListener('touchend', end); el.addEventListener('touchcancel', end);
+  }
+  lock() { if (!this.canLock || this.locked || this.pend) return; this.pend = setTimeout(() => this.settle(false), 2500); try { this.el.requestPointerLock()?.catch?.(() => this.settle(false)); } catch { this.settle(false); } }
+  unlock() { if (document.pointerLockElement) document.exitPointerLock(); }
+  axis() { const k = this.k, f = (a, b) => (k.has(a) || k.has(b) ? 1 : 0); return { x: f('KeyD', 'ArrowRight') - f('KeyA', 'ArrowLeft') + this.move.x, z: f('KeyS', 'ArrowDown') - f('KeyW', 'ArrowUp') + this.move.y, y: f('Space') - f('ControlLeft', 'KeyX'), run: k.has('ShiftLeft') || k.has('ShiftRight') || Math.hypot(this.move.x, this.move.y) > 1.2 }; }
+}

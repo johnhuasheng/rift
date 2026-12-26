@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RIFT — 时空裂缝引擎</title>
+<meta name="claude:search" content="RIFT 时空裂缝引擎：浏览器里的第一人称 3D 动作解谜游戏。玩家在雨夜赛博朋克城市与日食废墟之间行走，用鼠标撕开空间裂缝并无缝穿越，可冻结时间、反转重力、自由飞行，或观看 60 秒自动演示。Real-time WebGL portal demo with cyberpunk city and apocalyptic ruins.">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="RIFT 实时三维场景"></canvas>
+<div id="cap"><div id="cap-a"></div><div id="cap-b"></div></div>
+<div id="hud"><div id="x"></div>
+  <div class="stat"><span>世界<b id="st-w">A · 霓虹城</b></span><span>时间<b id="st-t">流动</b></span><span>重力<b id="st-g">正常</b></span><span>移动<b id="st-f">步行</b></span></div>
+  <div class="perf"><span id="fps">–</span> fps · <span id="dc">–</span> draws · 画质 <span id="st-q">高</span><br><span id="gpu"></span></div></div>
+<div id="toast" role="status"></div>
+<section id="menu">
+  <h1 aria-label="RIFT"><span class="u" aria-hidden="true">RIFT</span><span class="d" aria-hidden="true">RIFT</span></h1>
+  <p class="sub">时空裂缝引擎<em>两个世界正在坠向彼此。回收五枚时间锚，在它们相撞之前吞掉奇点</em></p>
+  <div class="go"><button id="b-mission">开始任务</button><button id="b-play">自由探索</button><button id="b-demo">60 秒演示</button></div>
+  <div class="tiers"><span>画质</span><button data-q="0">低</button><button data-q="1">中</button><button data-q="2">高</button><button data-q="3">极致</button><button id="b-bench">性能测试</button></div>
+  <div class="set"><label><span>灵敏度</span><input type="range" data-s="sens" min="0.2" max="3" step="0.1"><output></output></label><label><span>音量</span><input type="range" data-s="vol" min="0" max="100" step="5"><output></output></label></div>
+  <div class="keys"><kbd>WASD</kbd><span>移动，Shift 加速，空格跳跃</span><kbd>左键</kbd><span>撕开裂缝，按住扩张</span><kbd>右键</kbd><span>关闭裂缝</span><kbd>E</kbd><span>冻结时间</span><kbd>Q</kbd><span>反转重力</span><kbd>F</kbd><span>自由飞行</span><kbd>C</kbd><span>电影运镜</span><kbd>P</kbd><span>60 秒演示</span><kbd>H</kbd><span>隐藏界面</span><kbd>1–4</kbd><span>画质</span><kbd>M</kbd><span>静音</span></div>
+</section>
+<div id="tc"><button data-act="rift">裂缝</button><button data-act="close">闭合</button><button data-act="KeyE">时间</button><button data-act="KeyQ">重力</button><button data-act="KeyC">运镜</button><button data-act="menu">菜单</button></div>
+<div id="wp"><i></i><span id="wp-t"></span></div>
+<div id="mis"><div id="obj"><div id="pips"></div><b id="obj-n"></b><p id="obj-d"></p></div><div id="clk"></div><div class="bars"><span>生命</span><u><i id="hp"></i></u><span>能量</span><u><i id="en"></i></u></div></div>
+<div id="hurt"></div>
+<div id="offer"><p>选择一项强化</p><div id="cards"></div></div>
+<section id="bn"><h2>性能测试</h2><p id="bn-m"></p><table id="bn-t"></table><div class="go" id="bn-go"><button id="bn-cp">复制结果</button><button id="bn-ok">完成</button></div></section>
+<div id="resume"><b>已暂停</b><div class="set"><label><span>灵敏度</span><input type="range" data-s="sens" min="0.2" max="3" step="0.1"><output></output></label><label><span>音量</span><input type="range" data-s="vol" min="0" max="100" step="5"><output></output></label></div><div class="go"><button id="p-go">继续</button><button id="p-menu">返回菜单</button></div></div>
+<section id="res"><p>奇点已被吞噬，两个世界重新分离</p><div id="r-rank"></div><dl><dt>难度</dt><dd id="r-lv"></dd><dt>用时</dt><dd id="r-time"></dd><dt>最佳</dt><dd id="r-best"></dd><dt>吞噬敌人</dt><dd id="r-kills"></dd><dt>失败次数</dt><dd id="r-deaths"></dd></dl><div class="go"><button id="r-up"></button><button id="r-again">再来一次</button><button id="r-menu">返回菜单</button></div></section>
+<div id="load"><b>RIFT</b><i><span id="bar"></span></i><div id="load-m">启动中</div></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
